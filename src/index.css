@@ -1,0 +1,201 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body {
+    width: 100%;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    justify-content: center;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.productsList {
+    width: 100%;
+    text-align: center;
+    display: grid;
+    padding: 15px;
+    gap: 15px;
+}
+.productItem {
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr 0.5fr;
+    background-color: #0080ff;
+    border-radius: 12px;
+    justify-items: self-start;
+    align-items: center;
+    box-shadow: 0px 8px 16px rgba(7, 0, 0, 0.363);
+    transition: transform 0.3s ease-in-out;
+    color: white;
+}
+.productItem:hover {
+    transform: scale(1.01);
+}
+.productItem button,
+.modal .submit {
+    padding: 7px 14px;
+    background-color: #3700ff5b;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+    text-transform: capitalize;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    color: white;
+}
+.modal button {
+    margin-top: 8px;
+}
+@media (max-width: 768px) {
+    .productItem {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        row-gap: 2rem;
+    }
+}
+.buttonsItem {
+    display: grid;
+    row-gap: 5px;
+}
+.modal button:disabled {
+    background-color: #333;
+    cursor: not-allowed;
+}
+.productItem button:not(:disabled):hover {
+    background-color: #3700ff;
+    transform: scale(1.122);
+}
+.productItem ul {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    list-style: circle;
+}
+.productItem li {
+    font-weight: bold;
+    text-transform: capitalize;
+    font-size: clamp(0.8rem, 0.15vw, 1.2rem);
+    margin-bottom: 5px;
+}
+.starsContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.star {
+    color: #ccc;
+    font-size: 2rem;
+    user-select: none;
+}
+
+.star.active {
+    color: gold;
+}
+
+.starsContainer .feedBack {
+    font-weight: bold;
+    color: #d48f0f;
+    text-shadow: 1px 2px 3px black;
+}
+
+.modal-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.modal .submit:not(:disabled):hover {
+    background: #ff7300;
+}
+.modal {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    background-color: #0080ff;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    transition: all 0.7s ease-in-out;
+}
+.modalTitle {
+    border: #0080ff 1px solid;
+    padding: 20px;
+    margin: 18px;
+    border-radius: 8px;
+    background-color: #0080ff;
+    box-shadow: inset 2px 10px 14px #333;
+    color: #ccc;
+}
+.modal:has(textarea:focus) .modalTitle {
+    background-color: #333;
+    box-shadow: inset 2px 10px 14px #0080ff2f;
+    color: #ccc;
+}
+.modal .rate {
+    display: flex;
+    flex-direction: column;
+}
+.modal textarea {
+    border-radius: 10px;
+    resize: none;
+    caret-color: #007bff;
+    padding: 10px;
+}
+.modal textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    outline: none;
+    background-color: #333;
+    color: white;
+    font-weight: bold;
+}
+.modal:has(textarea:focus) {
+    background-color: #ff7300;
+}
+.modal:has(textarea:focus) .submit {
+    background-color: #333;
+}
+.modal:has(textarea:focus) .submit:not(:disabled):hover {
+    background-color: #007bff;
+}
+.modal textarea:focus::placeholder {
+    color: #ffffffb4;
+}
+
+.modal textarea::placeholder {
+    color: #ff730093;
+    font-weight: bold;
+}
+.modal .close-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 12px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background-color: transparent;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+.modal .close-btn:hover {
+    background-color: #333;
+}
+.starModal {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
